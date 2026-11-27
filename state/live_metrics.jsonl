@@ -1,0 +1,1 @@
+{"timestamp": "2026-11-27T20:51:29+00:00", "step": 1, "buffer_size": 8, "mean_sentence_len": 14.8784, "burstiness_cov": 0.4941, "mattr": 0.8778, "critic_pass_rate": 1.0, "fetched": 26, "accepted": 8, "sources": ["file"], "blocklist_size": 40}

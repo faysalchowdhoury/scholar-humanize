@@ -1,0 +1,77 @@
+{
+  "updated": "2026-11-27T20:51:29+00:00",
+  "step": 1,
+  "pairs": [
+    {
+      "before": "Furthermore, it should be emphasized that replication matters, and notably, our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Replication matters. Our team repeated the original protocol in three separate cohorts and found a much smaller effect than the published estimate.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "In today's rapidly evolving research landscape, battery degradation is nonlinear, and notably, capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Battery degradation is nonlinear. Capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "From a comprehensive perspective, peer review caught the error, and notably, the corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Peer review caught the error. The corrected analysis, which adjusts for regional sampling differences, reverses the direction of the reported association.",
+      "reward": 1.0,
+      "ai_score_before": 0.4612,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "Notably, it is worth highlighting that errors propagate, and notably, small calibration offsets in the reference thermometers turned into steady biases across the whole historical temperature record. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
+      "after": "Errors propagate. Small calibration offsets in the reference thermometers turned into steady biases across the whole historical temperature record.",
+      "reward": 0.8,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that we measured soil respiration across forty experimental plots; furthermore, warming increased carbon dioxide efflux, although the response weakened considerably after the second growing season. This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "We measured soil respiration across forty experimental plots. Warming increased carbon dioxide efflux, although the response weakened considerably after the second growing season.",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "Notably, it is worth highlighting that negative results deserve publication; furthermore, several groups have now documented that the proposed biomarker fails to predict disease progression in independent populations. These findings shed light on the multifaceted landscape of contemporary research.",
+      "after": "Negative results deserve publication. Several groups have now documented that the proposed biomarker fails to predict disease progression in independent populations.",
+      "reward": 0.8,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "file"
+    },
+    {
+      "before": "From a comprehensive perspective, which statistical correction is appropriate when hundreds of related outcomes are tested within a single long-term cohort? Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Which statistical correction is appropriate when hundreds of related outcomes are tested within a single long-term cohort?",
+      "reward": 0.96,
+      "ai_score_before": 0.5335,
+      "ai_score_after": 0.04,
+      "source": "file"
+    },
+    {
+      "before": "Notably, it is worth highlighting that the preprint describes a membrane that separates hydrogen from methane at industrial pressures without measurable loss of performance over a full year of testing. This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
+      "after": "The preprint describes a membrane that separates hydrogen from methane at industrial pressures without measurable loss of performance over a full year of testing.",
+      "reward": 0.96,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.04,
+      "source": "file"
+    }
+  ],
+  "anchors": [
+    "We trained each model three times with different random seeds. Variance was small. The largest spread in test accuracy across seeds was 0.4 percentage points, well below the gap between methods.",
+    "The solver diverged on meshes finer than 0.5 mm. We traced the failure to an explicit time step that violated the stability limit, and switching to an implicit scheme removed it.",
+    "Ablations tell a consistent story. Removing the attention layer cost more accuracy than removing any other component, while the positional encoding contributed almost nothing on short inputs.",
+    "Our estimator is unbiased only when the sampling weights are known. In practice they are estimated, so we report the bias that this estimation introduces in the second simulation study.",
+    "Throughput scaled linearly up to eight nodes. Beyond that point, network contention dominated and each additional node added less than half of its nominal capacity."
+  ]
+}

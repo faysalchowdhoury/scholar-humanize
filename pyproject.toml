@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scholar-humanize"
+version = "0.1.0"
+description = "Stylometry, anti-repetition and fact-preservation toolkit for scientific manuscripts, with a GitHub Actions continual-learning loop."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Faysal Chowdhoury" }]
+requires-python = ">=3.12"
+keywords = ["latex", "stylometry", "academic-writing", "burstiness", "linting", "bibtex"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Text Processing :: Linguistic",
+  "Environment :: Console",
+]
+dependencies = [
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+
+[project.optional-dependencies]
+train = ["torch", "transformers", "peft", "datasets", "accelerate"]
+detect = ["torch", "transformers"]
+
+[project.scripts]
+scholar-humanize = "scholar_humanize.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/faysalchowdhoury/scholar-humanize"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["state", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "B905"]
