@@ -43,7 +43,10 @@ install it in seconds. Python 3.12 or newer is required.
 
 | Command | What it does |
 |---|---|
-| `scholar-humanize lint paper.tex` | Full audit: burstiness, repetition, openers, clarity, redundancy |
+| `scholar-humanize lint paper.tex` | Full audit: burstiness, repetition, openers, clarity, redundancy, cadence |
+| `scholar-humanize cadence paper.tex` | Length-bucket table against the `all_journals` profile, plus rhythm and clause findings |
+| `scholar-humanize rewrite paper.tex -o out.tex` | Delimiter-safe clause splits and a distribution plan; aborts if any fact would change |
+| `scholar-humanize calibrate` | Recalibrate `all_journals` from a random cross-journal OpenAlex sample (no journal needed) |
 | `scholar-humanize burstiness paper.tex --plot out.png` | Sentence-length statistics, ASCII histogram, chart |
 | `scholar-humanize fingerprint my_papers/ -o state/style_fingerprint.json` | Profile your own past papers |
 | `scholar-humanize verify-facts draft.tex edited.tex` | Exit 1 if any citation, number, math block or label changed |
@@ -57,7 +60,63 @@ Useful flags for `lint`:
 - `--profile stem|biomedical|social-science|custom`. `custom` also needs `--fingerprint`.
 - `--format text|json|markdown`. Markdown is the format the PR bot posts.
 - `--fail-on high|medium|low|never` sets the exit code for CI gates.
-- `--histogram` and `--plot out.png` add visual output.
+- `--histogram` and `--plot out.png` add visual output. `--histogram` also prints the
+  length-bucket table.
+- `--length-profile other.json` checks against a profile other than `all_journals`.
+
+## Sentence-length profile and cadence rules
+
+The default length profile is
+[`src/scholar_humanize/profiles/all_journals.json`](src/scholar_humanize/profiles/all_journals.json).
+It is not tied to any journal. The repository ships seed values so that offline runs work:
+
+| Words per sentence | 1–8 | 9–16 | 17–24 | 25–32 | 33+ |
+|---|---|---|---|---|---|
+| Target share of prose sentences | 12% | 30% | 35% | 15% | 8% |
+
+Each bucket may drift ±4 points, and the mean should sit at 18–19 words. Captions, BibTeX
+entries, display math, tables and floats are not counted. Bucket shares are enforced once a
+document has 20 or more prose sentences. The `cadence` module (`critic.py`) adds these rules:
+
+| Rule | Severity | Fires when |
+|---|---|---|
+| `length-distribution` | MEDIUM | A bucket is more than 4 points off the profile |
+| `distribution-mean` | MEDIUM | The mean is more than 1 word outside the profile's `target_mean` |
+| `long-multi-clause` | HIGH | A 33+ word sentence is not one clean main clause |
+| `two-long-then-short` | MEDIUM | Two consecutive sentences over 24 words are followed by one over 12 words (same paragraph) |
+| `monotonous-paragraph` | MEDIUM | A paragraph of 4+ sentences stays in one bucket, or its length std is below 4 words |
+| `stacked-subclauses` | HIGH (>24 words) / MEDIUM | Two or more `, and` / `, but` / `, yet` / `, so` / `, which` / `, while` / `, whereas` joins |
+| `compound-predicate` | MEDIUM | A sentence over 22 words chains two finite verb phrases with a bare `and <verb>` |
+
+Clause scanning ignores anything inside `{...}`, `$...$`, `$$...$$`, `\(...\)` and `\[...\]`,
+so `\cite{a,b}` and inline math never create a false boundary. Oxford-comma lists
+(*precision, recall, and F1*) are not clause joins.
+
+`scholar-humanize rewrite` applies the safe fixes to the raw source. It splits stacked
+clauses at the final join and contracts a redundant pronoun (*"X does A, yet it leaves B"*
+→ *"X does A, not B"*). It splits long compound predicates into two sentences. It edits
+nothing inside comments, math, braces, floats or captions. It checks the result with
+`verify-facts` and returns the original if anything changed. It never invents words, so it
+prints a plan for the buckets that the writer still has to rebalance.
+
+### Cross-journal calibration
+
+```bash
+scholar-humanize calibrate                                   # OpenAlex sample=100, seed=42
+scholar-humanize calibrate --corpus-dir my_papers/           # merge local .tex/.pdf papers
+scholar-humanize calibrate --corpus-dir my_papers/ --no-openalex
+pip install pypdf                                            # optional: read open PDFs too
+```
+
+`calibrate` needs no `--journal` or `--issn`. It draws a reproducible random sample of
+open-access, peer-reviewed journal articles from OpenAlex
+(`/works?filter=is_oa:true,type:article&sample=100&seed=42`). For each article it fetches the
+arXiv LaTeX source, the Europe PMC JATS full text, or (with `pypdf`) the open PDF. It strips
+equations, tables, captions and references, then measures the bucket shares, mean and CoV.
+Each document counts equally, so a long paper cannot dominate. The result overwrites
+`profiles/all_journals.json`, which becomes the default for `lint`, `cadence`, `rewrite` and
+`critic`. Articles without reachable full text are skipped. If fewer than
+`--min-documents` (default 5) remain, the existing profile is left unchanged.
 
 ### Example
 
@@ -66,10 +125,12 @@ $ scholar-humanize lint examples/sample_ai_draft.tex
   mean_sentence_len        18.0
   burstiness_cov           0.677
   opener_diversity         0.647
-Findings: 10 HIGH, 23 MEDIUM, 1 LOW
+Findings: 12 HIGH, 27 MEDIUM, 1 LOW
 [HIGH] L10 semicolon-chain: 2 semicolons chain independent clauses
 [HIGH] L11 repeated-opener: 3 consecutive sentences start with 'the'
-[HIGH] L23 long-sentence: 61 words (> 35)
+[HIGH] L23 long-multi-clause: 59-word sentence is not a single main clause
+[HIGH] L23 long-sentence: 59 words (> 35)
+[HIGH] L23 stacked-subclauses: 3 stacked clause joins (', and', ', while', ', which')
 [HIGH] L30 cross-section-boilerplate: repeats L6 (Abstract -> Results), cosine 0.77
 ...
 $ scholar-humanize lint examples/sample_humanized.tex
@@ -89,6 +150,9 @@ PASS: 100% fact parity between examples/sample_ai_draft.tex and examples/sample_
 | `clarity` | More than 3 nominalizations, stacked passives, Flesch-Kincaid grade, clause depth above 3 |
 | `redundancy` | TF-IDF cosine between sentences: near-duplicates within a paragraph, boilerplate across sections |
 | `fingerprint` | Your own length distribution, burstiness, semicolon and comma rates, MATTR, opener diversity |
+| `critic` | Length-bucket distribution against `all_journals`, two-long-then-short, monotonous paragraphs, stacked subclauses, long compound predicates, single-clause 33+ sentences |
+| `rewriter` | Delimiter-safe clause splitting with a fact-parity guard, and a distribution plan |
+| `calibrator` | Cross-journal OpenAlex sampling, arXiv/Europe PMC/PDF extraction, profile writing |
 | `fact_check` | Exact multiset parity of citations, refs, labels, math, table and figure numbers, git hashes, numbers and CIs |
 | `bib_verify` | DOI lookup on Crossref, arXiv ID lookup, title and year mismatch, keys cited but missing from the `.bib` |
 

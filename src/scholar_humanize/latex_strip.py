@@ -93,8 +93,47 @@ def strip_latex(text: str) -> str:
     return text
 
 
+_BIBTEX_START = re.compile(r"^[ \t]*@[A-Za-z]+[ \t]*\{", re.M)
+_CAPTION_BLOCK = re.compile(
+    r"^[ \t]*(?:\*\*|__)?(?:Figure|Fig\.|Table|Tab\.)[ \t]*[A-Z]?\d+[a-z]?(?:\*\*|__)?"
+    r"[ \t]*(?:\*\*|__)?[.:|][^\n]*(?:\n(?![ \t]*\n)[^\n]*)*",
+    re.M)
+_PANDOC_CAPTION = re.compile(r"^[ \t]*(?:Table)?:[ \t][^\n]*$", re.M)
+
+
+def strip_bibtex(text: str) -> str:
+    """Blank out ``@type{key, ...}`` BibTeX entries (balanced braces), keeping newlines."""
+    out, pos = [], 0
+    for m in _BIBTEX_START.finditer(text):
+        if m.start() < pos:
+            continue
+        depth, i = 0, m.end() - 1
+        while i < len(text):
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        end = min(len(text), i + 1)
+        out.append(text[pos:m.start()])
+        out.append("\n" * text[m.start():end].count("\n"))
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def strip_captions(text: str) -> str:
+    """Blank out stand-alone figure/table captions ("Figure 2: ...", "Table: ...")."""
+    text = _CAPTION_BLOCK.sub(_blank, text)
+    return _PANDOC_CAPTION.sub(_blank, text)
+
+
 def strip_markdown(text: str) -> str:
     text = re.sub(r"^---\n.*?\n---\n", _blank, text, flags=re.S)  # YAML front matter
+    text = strip_bibtex(text)
+    text = strip_captions(text)
     text = re.sub(r"```.*?```", _blank, text, flags=re.S)
     text = re.sub(r"~~~.*?~~~", _blank, text, flags=re.S)
     text = re.sub(r"<!--.*?-->", _blank, text, flags=re.S)
@@ -123,7 +162,7 @@ def strip_markup(text: str, fmt: str = "tex") -> str:
     elif fmt == "md":
         out = strip_markdown(text)
     else:
-        out = text
+        out = strip_captions(strip_bibtex(text))
     assert out.count("\n") == text.count("\n"), "line count must be preserved"
     return out
 

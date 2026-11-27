@@ -28,6 +28,7 @@ dependencies = [
 [project.optional-dependencies]
 train = ["torch", "transformers", "peft", "datasets", "accelerate"]
 detect = ["torch", "transformers"]
+pdf = ["pypdf>=4"]
 
 [project.scripts]
 scholar-humanize = "scholar_humanize.cli:main"
@@ -37,6 +38,9 @@ Homepage = "https://github.com/faysalchowdhoury/scholar-humanize"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+scholar_humanize = ["profiles/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
