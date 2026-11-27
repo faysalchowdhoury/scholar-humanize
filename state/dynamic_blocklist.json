@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-27T20:53:08+00:00",
-  "step": 2,
+  "updated": "2026-11-27T21:01:42+00:00",
+  "step": 3,
   "count": 45,
   "phrases": [
     {
@@ -148,140 +148,140 @@
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "a more nuanced and",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "and holistic",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "and holistic understanding",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "and holistic understanding of",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "for a more nuanced",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "highlighting that",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "holistic understanding of the",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "insights pave",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "insights pave the",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "insights pave the way",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "is worth",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "is worth highlighting",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "is worth highlighting that",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "it is worth",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 2
+      "hits": 3
     },
     {
       "phrase": "be emphasized",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 2,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "be emphasized that",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 2,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "furthermore it",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 2,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "furthermore it should",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 2,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "furthermore it should be",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 2,
-      "hits": 1
+      "hits": 2
     },
     {
       "phrase": "and notably",
