@@ -129,7 +129,7 @@ Every run of [`continual_train.yml`](.github/workflows/continual_train.yml) (cro
 6. **Update.** The job updates the EMA cadence model, the exemplars, the learned blocklist
    (buffer contrast plus public benchmark signatures when reachable), the metrics, the
    training log and the chart. It then commits `state/` back to `main` as
-   `github-actions[bot]` with `[skip ci]`.
+   the repository owner with `[skip ci]`, so the owner stays the sole contributor.
 
 Only the filtered post text, the source name and a content hash are stored. Author handles,
 post IDs and URLs are never written.
