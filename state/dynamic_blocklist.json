@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-27T21:01:42+00:00",
-  "step": 3,
-  "count": 45,
+  "updated": "2026-11-28T07:55:08+00:00",
+  "step": 4,
+  "count": 54,
   "phrases": [
     {
       "phrase": "a comprehensive overview",
@@ -145,76 +145,146 @@
     },
     {
       "phrase": "a more nuanced",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "a more nuanced and",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "and holistic",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "and holistic understanding",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "and holistic understanding of",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "for a more nuanced",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
-    },
-    {
-      "phrase": "highlighting that",
-      "score": 2.303,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "holistic understanding of the",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "insights pave",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "insights pave the",
-      "score": 2.303,
+      "score": 2.708,
       "source": "replay-contrast",
       "first_seen_step": 1,
-      "hits": 3
+      "hits": 4
     },
     {
       "phrase": "insights pave the way",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 4
+    },
+    {
+      "phrase": "more nuanced and holistic",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 1,
+      "hits": 2
+    },
+    {
+      "phrase": "nuanced and holistic understanding",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "of the field",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "pave the way for",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "such insights",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "such insights pave",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "such insights pave the",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "the way for a",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "understanding of the field",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "way for a more",
+      "score": 2.708,
+      "source": "replay-contrast",
+      "first_seen_step": 4,
+      "hits": 1
+    },
+    {
+      "phrase": "highlighting that",
       "score": 2.303,
       "source": "replay-contrast",
       "first_seen_step": 1,
@@ -292,13 +362,6 @@
     },
     {
       "phrase": "it is worth highlighting",
-      "score": 1.386,
-      "source": "replay-contrast",
-      "first_seen_step": 1,
-      "hits": 1
-    },
-    {
-      "phrase": "more nuanced and holistic",
       "score": 1.386,
       "source": "replay-contrast",
       "first_seen_step": 1,

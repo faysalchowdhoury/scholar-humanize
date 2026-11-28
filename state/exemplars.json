@@ -1,10 +1,18 @@
 {
-  "updated": "2026-11-27T21:01:42+00:00",
-  "step": 3,
+  "updated": "2026-11-28T07:55:08+00:00",
+  "step": 4,
   "pairs": [
     {
       "before": "Notably, it is worth highlighting that world’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river; moreover, on... This underscores the pivotal role of rigorous, comprehensive, and robust methodologies.",
       "after": "World’s longest underwater highway tunnel reaches milestone after 4.6 mile dig A colossal feat of modern engineering has successfully carved its way beneath China’s river. On...",
+      "reward": 1.0,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0,
+      "source": "mastodon"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity, and notably, gazprom plans... Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Idle gas compressor stations to transform into 400 MW power plants for data centers Russia could turn underused natural gas infrastructure into a new source of electricity. Gazprom plans...",
       "reward": 1.0,
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
@@ -25,6 +33,14 @@
       "ai_score_before": 0.5206,
       "ai_score_after": 0.0051,
       "source": "bluesky"
+    },
+    {
+      "before": "Furthermore, it should be emphasized that meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through; furthermore, the trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating. Such insights pave the way for a more nuanced and holistic understanding of the field.",
+      "after": "Meet the glasswing butterfly (Greta oto) — its wings are almost entirely see-through. The trick is microscopic: randomly sized nanopillars on the wing surface bend light so gradually that only ~2% reflects back, making the butterfly nearly invisible to predators mid-flight. Nature's own anti-glare coating.",
+      "reward": 0.9938,
+      "ai_score_before": 0.45,
+      "ai_score_after": 0.0062,
+      "source": "mastodon"
     },
     {
       "before": "In today's rapidly evolving research landscape, battery degradation is nonlinear, and notably, capacity remained stable for hundreds of cycles before declining rapidly once lithium plating began at the graphite anode. Such insights pave the way for a more nuanced and holistic understanding of the field.",
@@ -81,22 +97,6 @@
       "ai_score_before": 0.45,
       "ai_score_after": 0.0,
       "source": "file"
-    },
-    {
-      "before": "Notably, it is worth highlighting that three National Institutes of Health reviews link Roundup ingredient glyphosate to blood cancers in humans and tumors in animals, undercutting a Trump EPA finding that the weed killer is not carcinogenic, and notably, the studies pressure the EPA ahead of a court-ordered review due early next year. Such insights pave the way for a more nuanced and holistic understanding of the field.",
-      "after": "Three National Institutes of Health reviews link Roundup ingredient glyphosate to blood cancers in humans and tumors in animals, undercutting a Trump EPA finding that the weed killer is not carcinogenic. The studies pressure the EPA ahead of a court-ordered review due early next year.",
-      "reward": 0.9906,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0094,
-      "source": "bluesky"
-    },
-    {
-      "before": "From a comprehensive perspective, of course, this has been the pattern for decades, and notably, academic researchers create open and accessible knowledge, industry creates closed practical applications that build on that open knowledge base. Ultimately, this serves as a testament to the intricate interplay of multiple factors.",
-      "after": "Of course, this has been the pattern for decades. Academic researchers create open and accessible knowledge, industry creates closed practical applications that build on that open knowledge base.",
-      "reward": 1.0,
-      "ai_score_before": 0.45,
-      "ai_score_after": 0.0,
-      "source": "hackernews"
     }
   ],
   "anchors": [
